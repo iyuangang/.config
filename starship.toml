@@ -1,0 +1,342 @@
+# ====================
+# NERV Starship Theme
+# ====================
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# main format
+format = """
+[](nerv_purple)\
+$os\
+$username\
+[](bg:nerv_green fg:nerv_purple)\
+$directory\
+[](fg:nerv_green bg:nerv_orange)\
+$git_branch\
+$git_status\
+[](fg:nerv_orange bg:nerv_blue)\
+$c\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+[](fg:nerv_blue bg:nerv00)\
+$docker_context\
+$conda\
+[](fg:nerv00 bg:nerv02)\
+$cmd_duration\
+[](fg:nerv02)\
+$line_break$character"""
+
+# ==============
+# color palette
+# ==============
+palette = 'nerv_dark'
+
+[palettes.nerv_dark]
+# base colors
+nerv03 = '#1A1A1A'    # 最暗背景
+nerv02 = '#2B2B2B'    # 暗背景
+nerv01 = '#553F7D'    # 深紫色
+nerv00 = '#665C54'    # 暗灰色
+
+nerv0  = '#839496'    # 亮灰色
+nerv1  = '#93A1A1'    # 更亮灰色
+nerv2  = '#E5E9F0'    # 浅色背景
+nerv3  = '#ECEFF4'    # 最亮背景
+
+# theme colors
+nerv_purple = '#553F7D'    # 初号机紫
+nerv_green  = '#00A352'    # 初号机绿
+nerv_orange = '#FF6B00'    # 二号机橙
+nerv_blue   = '#1E90FF'    # 零号机蓝
+nerv_red    = '#FF0000'    # 使徒红
+nerv_yellow = '#FFD700'    # 高亮黄
+nerv_cyan   = '#2AA198'    # NERV青
+nerv_white  = '#FFFFFF'    # 纯白
+
+# ==============
+# base info modules
+# ==============
+[os]
+disabled = false
+style = "bg:nerv_purple fg:nerv3"
+
+[os.symbols]
+Windows = "󰍲"
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+Arch = "󰣇"
+Artix = "󰣇"
+EndeavourOS = ""
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+Pop = ""
+Alpaquita = ""
+AlmaLinux = ""
+DragonFly = ""
+Emscripten = ""
+FreeBSD = ""
+Garuda = "󰛓"
+HardenedBSD = "󰞌"
+Illumos = "󰈸"
+Kali = ""
+Mabox = ""
+Mariner = ""
+MidnightBSD = ""
+NetBSD = ""
+NixOS = ""
+OpenBSD = "󰈺"
+openSUSE = ""
+OracleLinux = "󰌷"
+RockyLinux = ""
+Redox = "󰀘"
+Solus = "󰠳"
+Unknown = ""
+Void = ""
+
+[username]
+show_always = true
+style_user = "bg:nerv_purple fg:nerv3"
+style_root = "bg:nerv_purple fg:nerv_red"
+format = '[ $user  ]($style)'
+
+[directory]
+read_only = "󰌾"
+style = "fg:nerv3 bg:nerv_green"
+format = "[ $path  ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[hostname]
+ssh_symbol = ""
+
+# ==============
+# git modules
+# ==============
+[git_branch]
+symbol = ""
+style = "bg:nerv_orange"
+format = '[[ $symbol $branch](fg:nerv3 bg:nerv_orange)]($style)'
+
+[git_status]
+style = "bg:nerv_orange"
+format = '[[ ($all_status$ahead_behind )](fg:nerv3 bg:nerv_orange)]($style)'
+
+[git_commit]
+tag_symbol = ''
+
+# ==============
+# development environment modules
+# ==============
+[aws]
+symbol = ""
+
+[buf]
+symbol = ""
+
+[c]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[crystal]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[dart]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[elixir]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[elm]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[fennel]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[fossil_branch]
+symbol = ""
+
+[golang]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[guix_shell]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[haskell]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[haxe]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[hg_branch]
+symbol = ""
+
+[java]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[julia]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[kotlin]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[lua]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[meson]
+symbol = "󰔷"
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[nim]
+symbol = "󰆥"
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[nix_shell]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[ocaml]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[package]
+symbol = "󰏗"
+
+[perl]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[php]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[pijul_channel]
+symbol = ""
+
+[python]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[rlang]
+symbol = "󰟔"
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[ruby]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[rust]
+symbol = "󱘗"
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[scala]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[swift]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[zig]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[gradle]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:nerv_blue"
+format = '[[ $symbol( $version )](fg:nerv3 bg:nerv_blue)]($style)'
+
+# ==============
+# docker modules
+# ==============
+[docker_context]
+symbol = ""
+style = "bg:nerv00"
+format = '[[ $symbol( $context )](fg:nerv2 bg:nerv00)]($style)'
+
+[conda]
+symbol = ""
+style = "bg:nerv00"
+format = '[[ $symbol( $environment )](fg:nerv2 bg:nerv00)]($style)'
+
+# ==============
+# command modules
+# ==============
+[cmd_duration]
+format = "[ $duration ](fg:nerv2 bg:nerv02)"
+min_time = 2000
+style = "bg:nerv02"
+
+#󰇂󰇆󰉁󰲅󱍿󰫣󰳶◈󰔶󰯙
+# ==============
+# character modules
+# ==============
+[character]
+disabled = false
+success_symbol = "[󰔶](bold fg:nerv_green)"    # 初号机就绪
+error_symbol = "[](bold fg:nerv_red)"        # 使徒警报
+vimcmd_symbol = "[󰯙](bold fg:nerv_blue)"      # 零号机待命
+vimcmd_replace_one_symbol = "[▼](bold fg:nerv_orange)"  # 二号机替换
+vimcmd_replace_symbol = "[▼](bold fg:nerv_orange)"      # 二号机替换
+vimcmd_visual_symbol = "[◆](bold fg:nerv_yellow)"      # 选择模式
